@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg-obsidian: #090d0b;
-  --bg-obsidian-alt: #0d1117;
-  --bg-surface: #111814;
-  --bg-surface-elevated: #161f1a;
-  --border-subtle: #1f2e26;
-  --border-strong: #2c4337;
+  --bg-obsidian: #ffffff;
+  --bg-obsidian-alt: #f4f8f5;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #eef5f0;
+  --border-subtle: #d5e3da;
+  --border-strong: #a9c4b3;
 
-  --accent-emerald: #10b981;
-  --accent-emerald-bright: #22c55e;
-  --accent-emerald-deep: #052e16;
+  --accent-emerald: #01411c;
+  --accent-emerald-bright: #01411c;
+  --accent-emerald-deep: #e3f1e8;
 
-  --text-primary: #f3f4f6;
-  --text-muted: #9ca3af;
-  --text-dim: #6b7280;
+  --text-primary: #0b1f14;
+  --text-muted: #3f5a4a;
+  --text-dim: #6b8274;
 
-  --status-danger: #ef4444;
-  --status-danger-bg: #2a0d10;
-  --status-warning: #f59e0b;
-  --status-warning-bg: #291c06;
+  --status-danger: #dc2626;
+  --status-danger-bg: #fee2e2;
+  --status-warning: #b45309;
+  --status-warning-bg: #fef3c7;
 }
 
 @theme inline {
@@ -62,8 +62,8 @@
   }
 
   ::selection {
-    background-color: rgba(16, 185, 129, 0.28);
-    color: #f3f4f6;
+    background-color: rgba(1, 65, 28, 0.2);
+    color: var(--text-primary);
   }
 
   :focus-visible {
@@ -81,7 +81,7 @@
 .ems-badge-emerald {
   background-color: var(--accent-emerald-deep);
   color: var(--accent-emerald-bright);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  border: 1px solid rgba(1, 65, 28, 0.35);
 }
 
 .ems-badge-warning {
@@ -102,14 +102,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #090d0b;
+  background: var(--bg-obsidian-alt);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f2e26;
+  background: var(--border-strong);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: var(--accent-emerald);
 }
