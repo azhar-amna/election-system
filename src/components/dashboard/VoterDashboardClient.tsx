@@ -529,13 +529,14 @@ if (trimmedDob > getLatestEligibleDob()) {
                   Date of Birth
                 </label>
                 <input
-                  id="voter-dob"
-                  type="date"
-                  required
-                  value={dob}
-                  onChange={(e) => setDob(e.target.value)}
-                  className="w-full rounded-lg border border-[#1F2E26] bg-[#090D0B] px-3 py-2 text-sm text-[#F3F4F6] focus:border-[#10B981] focus:outline-none"
-                />
+  id="voter-dob"
+  type="date"
+  required
+  max={getLatestEligibleDob()}
+  value={dob}
+  onChange={(e) => setDob(e.target.value)}
+  className="w-full rounded-lg border border-[#1F2E26] bg-[#090D0B] px-3 py-2 text-sm text-[#F3F4F6] focus:border-[#10B981] focus:outline-none"
+/>
               </div>
 
               <div className="space-y-1.5">
