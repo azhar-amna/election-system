@@ -38,10 +38,15 @@ Electys is a full-stack Election Management System built with **Next.js (App Rou
 
 - **Framework:** Next.js 16 (App Router, Turbopack, Cache Components)
 - **Language:** TypeScript (strict mode)
-- **Styling:** Tailwind CSS v4 (Obsidian Black & Emerald Green theme)
+- **Styling:** Tailwind CSS v4 (white and green theme)
 - **Icons:** Lucide React
 - **Backend:** Supabase (`@supabase/ssr`, `@supabase/supabase-js`, PostgreSQL, Auth, Storage, Realtime)
 - **Hosting:** Vercel — [https://electys.vercel.app/](https://electys.vercel.app/)
+
+## THEME
+ALL colors are defined as css variables in app\globals.css under:root .A @theme inline bock maps them to Tailwind
+classes such as bg-surface , text-muted.
+TO CHANGE the look of whole app edit only root values. 
 
 ## Routes
 
