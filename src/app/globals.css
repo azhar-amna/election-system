@@ -3,25 +3,25 @@
 :root {
   color-scheme: light;
 
-  --bg-obsidian: #ffffff;
-  --bg-obsidian-alt: #f4f8f5;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #eef5f0;
-  --border-subtle: #d5e3da;
-  --border-strong: #a9c4b3;
+  --bg-obsidian: #F4F7F5;
+  --bg-obsidian-alt: #EAF1ED;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #F8FBF9;
+  --border-subtle: #DCE7E0;
+  --border-strong: #B8CFC0;
 
-  --accent-emerald: #01411c;
-  --accent-emerald-bright: #01411c;
-  --accent-emerald-deep: #e3f1e8;
+  --accent-emerald: #087C50;
+  --accent-emerald-bright: #0A9662;
+  --accent-emerald-deep: #E2F3E9;
 
-  --text-primary: #0b1f14;
-  --text-muted: #3f5a4a;
-  --text-dim: #6b8274;
+  --text-primary: #183629;
+  --text-muted: #64786D;
+  --text-dim: #829188;
 
-  --status-danger: #dc2626;
-  --status-danger-bg: #fee2e2;
-  --status-warning: #b45309;
-  --status-warning-bg: #fef3c7;
+  --status-danger: #DC2626;
+  --status-danger-bg: #FEECEC;
+  --status-warning: #B7791F;
+  --status-warning-bg: #FFF5DD;
 }
 
 @theme inline {
@@ -31,85 +31,126 @@
   --color-surface-elevated: var(--bg-surface-elevated);
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
-
   --color-emerald-accent: var(--accent-emerald);
   --color-emerald-bright: var(--accent-emerald-bright);
   --color-emerald-badge: var(--accent-emerald-deep);
-
   --color-foreground: var(--text-primary);
   --color-muted: var(--text-muted);
   --color-dim: var(--text-dim);
-
   --color-danger: var(--status-danger);
   --color-danger-bg: var(--status-danger-bg);
   --color-warning: var(--status-warning);
   --color-warning-bg: var(--status-warning-bg);
-
-  --font-sans: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@layer base {
-  html {
-    background-color: var(--bg-obsidian);
-    color: var(--text-primary);
-  }
-
-  body {
-    background-color: var(--bg-obsidian);
-    color: var(--text-primary);
-    font-family: var(--font-sans);
-  }
-
-  ::selection {
-    background-color: rgba(1, 65, 28, 0.2);
-    color: var(--text-primary);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--accent-emerald);
-    outline-offset: 2px;
-  }
+html,
+body {
+  background: #F4F7F5 !important;
+  color: #183629 !important;
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
 }
 
-.ems-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.625rem;
+body {
+  background-image: none !important;
 }
 
-.ems-badge-emerald {
-  background-color: var(--accent-emerald-deep);
-  color: var(--accent-emerald-bright);
-  border: 1px solid rgba(1, 65, 28, 0.35);
+::selection {
+  background: #BCE8D0;
+  color: #183629;
 }
 
-.ems-badge-warning {
-  background-color: var(--status-warning-bg);
-  color: var(--status-warning);
-  border: 1px solid rgba(245, 158, 11, 0.35);
+/* Replace existing dark Tailwind backgrounds */
+[class*="bg-[#090D0B]"] {
+  background-color: #F4F7F5 !important;
 }
 
-.ems-badge-danger {
-  background-color: var(--status-danger-bg);
-  color: var(--status-danger);
-  border: 1px solid rgba(239, 68, 68, 0.35);
+[class*="bg-[#111814]"],
+[class*="bg-[#161F1A]"] {
+  background-color: #FFFFFF !important;
 }
 
+[class*="bg-[#052E16]"] {
+  background-color: #E2F3E9 !important;
+}
+
+/* Text colours */
+[class*="text-[#F3F4F6]"] {
+  color: #183629 !important;
+}
+
+[class*="text-[#9CA3AF]"] {
+  color: #64786D !important;
+}
+
+[class*="text-[#22C55E]"],
+[class*="text-[#10B981]"] {
+  color: #087C50 !important;
+}
+
+/* Borders */
+[class*="border-[#1F2E26]"],
+[class*="border-[#2C4337]"] {
+  border-color: #DCE7E0 !important;
+}
+
+/* Main green buttons */
+[class*="bg-[#10B981]"],
+[class*="bg-[#22C55E]"] {
+  background-color: #087C50 !important;
+  color: #FFFFFF !important;
+}
+
+/* Form fields */
+input,
+select,
+textarea {
+  background-color: #FFFFFF !important;
+  color: #183629 !important;
+  border-color: #C8D9CE !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #829188 !important;
+}
+
+/* Cards */
+.ems-card,
+.ems-card-elevated {
+  background-color: #FFFFFF !important;
+  border: 1px solid #DCE7E0 !important;
+  border-radius: 12px;
+}
+
+/* Navbar */
+header {
+  background-color: #FFFFFF !important;
+  border-color: #DCE7E0 !important;
+}
+
+/* Footer */
+footer {
+  background-color: #EAF1ED !important;
+  border-color: #DCE7E0 !important;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-obsidian-alt);
+  background: #F4F7F5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 9999px;
+  background: #B8CFC0;
+  border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-emerald);
+  background: #087C50;
 }
