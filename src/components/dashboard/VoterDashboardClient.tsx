@@ -45,7 +45,17 @@ const PROVINCE_SUGGESTIONS = [
   "Gilgit-Baltistan",
   "Azad Jammu & Kashmir",
 ] as const;
+function getLatestEligibleDob(): string {
+  const date = new Date();
+  date.setHours(0, 0, 0, 0);
+  date.setFullYear(date.getFullYear() - 18);
 
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
 function formatDisplayDate(value: string | null): string {
   if (!value) return "—";
   const parsed = new Date(value);
@@ -195,11 +205,16 @@ export default function VoterDashboardClient({
       setFormError("One or more fields exceed the maximum allowed length.");
       return;
     }
+if (!isValidPastDate(trimmedDob)) {
+  setFormError("Enter a valid date of birth.");
+  return;
+}
 
-    if (!isValidPastDate(trimmedDob)) {
-      setFormError("Enter a valid date of birth.");
-      return;
-    }
+if (trimmedDob > getLatestEligibleDob()) {
+  setFormError("You must be at least 18 years old to register as a voter.");
+  return;
+}
+    
 
     if (!isValidPhone(trimmedPhone)) {
       setFormError("Enter a valid phone number.");
